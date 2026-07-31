@@ -72,7 +72,7 @@ h2 { margin-bottom: .5rem; font-size: clamp(2.35rem, 4vw, 3.3rem); }
 .hero-seal strong { font: 500 2.5rem var(--serif); }
 
 /* Services */
-.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .service-card { --rotate-x: 0deg; --rotate-y: 0deg; --mouse-x: 50%; --mouse-y: 50%; --card-lift: 0px; --card-scale: 1; position: relative; overflow: hidden; border: 1px solid #f0e8e8; border-radius: var(--radius); background: white; box-shadow: var(--shadow); transform: perspective(900px) translateY(var(--card-lift)) scale(var(--card-scale)) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)); transform-style: preserve-3d; transition: transform 400ms cubic-bezier(.22,.61,.36,1), box-shadow 400ms ease, border-color 400ms ease; will-change: transform; }
 .service-card::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle 150px at var(--mouse-x) var(--mouse-y), rgba(216,122,131,.16), transparent 72%); opacity: 0; transition: opacity 350ms ease; }
 .service-card:hover { --card-lift: -7px; --card-scale: 1.015; border-color: rgba(189,74,85,.42); box-shadow: var(--shadow-hover); }
@@ -86,6 +86,8 @@ h2 { margin-bottom: .5rem; font-size: clamp(2.35rem, 4vw, 3.3rem); }
 .card-content p { min-height: 4.8em; margin: 0 0 1rem; color: var(--muted); font-size: .78rem; }
 .card-content a { color: var(--wine); font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: color 340ms ease; }
 .service-card:hover h3, .service-card:hover .card-content a { color: var(--wine-dark); }
+.service-card-compact .card-content { min-height: 96px; display: grid; place-items: center; padding: 1rem .75rem; text-align: center; }
+.service-card-compact .card-content h3 { margin: 0; font-size: clamp(1.08rem, 1.7vw, 1.35rem); }
 
 /* About */
 .about { display: grid; grid-template-columns: minmax(260px, 1.05fr) minmax(360px, 1.25fr) minmax(300px, 1fr); min-height: 430px; background: var(--cream); }
@@ -220,7 +222,7 @@ h2 { margin-bottom: .5rem; font-size: clamp(2.35rem, 4vw, 3.3rem); }
   .hero-actions .button { flex: 1 1 210px; }
   .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .benefits li { display: grid; justify-items: center; text-align: center; }
-  .service-grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; margin-inline: auto; }
   .card-image { aspect-ratio: 1.8; }
   .about { grid-template-columns: 1fr; }
   .about-photo { min-height: 400px; }
@@ -246,6 +248,8 @@ h2 { margin-bottom: .5rem; font-size: clamp(2.35rem, 4vw, 3.3rem); }
   .benefits { gap: .5rem; grid-template-columns: 1fr; }
   .benefits li { font-size: .59rem; }
   .benefits i { font-size: 1.25rem; }
+  .service-card-compact .card-content { min-height: 88px; padding: .85rem .55rem; }
+  .service-card-compact .card-content h3 { font-size: 1.02rem; }
   .stats { gap: .65rem; padding: 1rem; }
   .stat { min-height: 120px; padding: .7rem; }
   .stat strong { font-size: 1.35rem; }
