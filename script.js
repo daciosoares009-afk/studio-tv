@@ -1,6 +1,6 @@
 "use strict";
 
-const WHATSAPP_NUMBER = "5500000000000";
+const WHATSAPP_NUMBER = "558994373691";
 const WHATSAPP_MESSAGE = "Olá, gostaria de agendar um horário.";
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
