@@ -14,6 +14,13 @@ document.querySelectorAll(".js-whatsapp, .js-booking").forEach((link) => {
   link.rel = "noopener";
 });
 
+document.querySelectorAll(".js-service-booking").forEach((link) => {
+  const message = `Olá, gostaria de agendar o serviço ${link.dataset.service}.`;
+  link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  link.target = "_blank";
+  link.rel = "noopener";
+});
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
 const siteHeader = document.querySelector(".site-header");
@@ -259,7 +266,7 @@ function openLightbox(item) {
   lastFocusedElement = item;
   const thumbnail = item.querySelector("img");
   lightboxImage.src = item.dataset.full;
-  lightboxImage.alt = thumbnail.alt;
+  lightboxImage.alt = thumbnail ? thumbnail.alt : item.dataset.alt;
   lightbox.classList.add("open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -277,6 +284,9 @@ function closeLightbox() {
 }
 
 document.querySelectorAll(".gallery-item").forEach((item) => {
+  item.addEventListener("click", () => openLightbox(item));
+});
+document.querySelectorAll(".service-preview").forEach((item) => {
   item.addEventListener("click", () => openLightbox(item));
 });
 lightboxClose.addEventListener("click", closeLightbox);
